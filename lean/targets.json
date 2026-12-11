@@ -24,6 +24,30 @@
           "value": "本题研究在原点初态与记忆参数固定时，环长为奇数是否足以保证时间平均位置概率均匀，涵盖任意大的奇数环。"
         }
       },
+      "review": {
+        "boundary_cases": "The least eligible size is three. A one-vertex cycle has constant position probability one by unitarity. The value at horizon zero has no effect on convergence at infinity.",
+        "correspondence": {
+          "conclusion": "The time average at each vertex is asserted to converge to the reciprocal of the cycle length along increasing positive natural horizons.",
+          "correspondence": "Modular positions and pairs of two-valued coin indices encode the paper’s basis. The matched clauses track initialization, evolution, measurement and the limit.",
+          "definitions": "Equations three through six define the step, seven and eight define the marginal and its time average, and equation twenty-two specifies the coin state.",
+          "hypotheses": "The cycle is odd, the initial position is zero, the four coin amplitudes are equal and positive, and the memory parameter is six.",
+          "reviewer": "site-review-CBV-HA7scQrpi6YidD_gN0unIH0na05Ca36Ols7bUOc",
+          "scope": "The source asks about arbitrarily large odd cycles for the fixed state and parameter. The paired state and parameter describe the same question by theorem one.",
+          "source_statement": "Section three, subsection B, page fourteen of Krawec’s preprint states the universal odd-cycle observation in the paragraph on figure one, panel D."
+        },
+        "dependencies": "The target uses Mathlib arithmetic, finite sums, complex numbers, matrices and limits. The source’s first theorem supports the equivalent presentation of the question.",
+        "domains": "Cycle lengths and step counts are natural numbers, vertices are residues, amplitudes are complex numbers and position probabilities are real numbers.",
+        "evidence": {
+          "audit_sha256": "01bd92c8fd85210c3f6c0677d7edb99325307aa0eb6ae1b1a1633e0774c14f59",
+          "owner_pull_request": 1,
+          "proposal_sha256": "192ee191b78705128941173fcdb4ceec0f48acd308fbc77bebdf517638d1bea1"
+        },
+        "nonvacuity": "Odd cycle lengths are unbounded and each admissible cycle has vertices. The four amplitudes at the origin form a normalized state on every such cycle.",
+        "preparer": "site-publication-a51cdfb437bd46111f30d7980bed03942496fe65",
+        "reviewer": "site-review-CBV-HA7scQrpi6YidD_gN0unIH0na05Ca36Ols7bUOc",
+        "source_sha256": "6f9d4014e9992b8f2cd2beb9203382a21a0c475a8632a695834e217e4dee6951",
+        "target_digest": "f32ede146112c4e751ece7d5cd82f8c1597ddf8d13b35761a8aa6b49cddcabe8"
+      },
       "source": {
         "authors": [
           "Walter O. Krawec"
@@ -34,7 +58,7 @@
         "revision": "a51cdfb437bd46111f30d7980bed03942496fe65",
         "sha256": "6f9d4014e9992b8f2cd2beb9203382a21a0c475a8632a695834e217e4dee6951"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f32ede146112c4e751ece7d5cd82f8c1597ddf8d13b35761a8aa6b49cddcabe8"
     }
   }

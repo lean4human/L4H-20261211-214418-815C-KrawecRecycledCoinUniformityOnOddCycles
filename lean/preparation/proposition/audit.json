@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Length three is the first eligible case. Length one, if counted as a cycle in the paper’s convention, has probability one at its only vertex by unitarity.",
+      "clause": "odd-length-and-vertices",
+      "conclusion": "For every eligible cycle and every vertex, the question asks for the same uniform value, the reciprocal of that cycle length.",
+      "definitions": "Residue classes modulo the cycle length identify the paper’s positions from zero through the last position. Lean uses the type ZMod d for these residues.",
+      "dependencies": "The length and vertex types use standard natural numbers and modular arithmetic. The proposition asks for convergence from the specified walk data.",
+      "hypotheses": "The length must be odd and at least two. The initial position, the coin vector and the memory setting are fixed by the following clauses.",
+      "nonvacuity": "Length three satisfies the hypotheses and has three vertices, including the origin. Arbitrarily large odd lengths satisfy the same hypotheses.",
+      "quantifiers": "The target ranges over all natural cycle lengths satisfying both the lower bound and odd parity. The concluding vertex binder ranges over every residue for each such length.",
+      "scope_and_credit": "Krawec’s page fourteen observation covers all odd cycle sizes. The value four hundred describes the reported numerical checks.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the origin the four squared moduli sum to one. At each other vertex all four amplitudes are zero.",
+      "clause": "initial-at-origin",
+      "conclusion": "The initial amplitude function in the target supplies the vector used in the question and in subsequent iterations of the walk.",
+      "definitions": "The pair of coin indices orders the basis as down down, down up, up down, up up. Each entry is one half at zero and zero at other positions.",
+      "dependencies": "Initialization uses equality in the residue type and division in the complex numbers. The coin vector is fixed by the definition.",
+      "hypotheses": "The paper fixes the position at zero before equation twelve and gives the all-positive coin vector in equation twenty-two on page nine.",
+      "nonvacuity": "The origin exists on every eligible cycle and the specified amplitudes give a normalized state, so the initial data are defined throughout the range.",
+      "quantifiers": "The same origin-supported initial state is fixed separately on each eligible cycle. The four coin coordinates have the specified values at the origin.",
+      "scope_and_credit": "Krawec distinguishes the all-positive vector from the vector with a negative fourth entry in the next equation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero represents down and index one represents up. Each branch refers to an angle defined in the real numbers.",
+      "clause": "controlled-coin",
+      "conclusion": "The target gives the matrix entries with the same signs and order and uses them as coefficients of the second-coin update.",
+      "definitions": "Equations three and four give the two-by-two matrix with cosine and sine in the first row and sine and negative cosine in the second row.",
+      "dependencies": "The angle and matrix use real trigonometric functions. The step coerces their coefficients to complex numbers before multiplying amplitudes.",
+      "hypotheses": "For the first coin down the angle is pi over four. For the first coin up the angle is seven times pi over four because the memory setting is six.",
+      "nonvacuity": "Both first-coin indices occur in the prescribed initial vector. The conditional selection supplies an angle for either value.",
+      "quantifiers": "The coin operation is fixed at each step and is defined for both values of the first coin and for both basis states of the second coin.",
+      "scope_and_credit": "The controlled coin is Krawec’s model from section two. The setting of six comes from the independent odd-cycle observation on page fourteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the endpoints of representative positions, addition and subtraction in the residue type implement wraparound in either direction.",
+      "clause": "shift-and-swap",
+      "conclusion": "A down output comes from the vertex one higher and an up output comes from the vertex one lower. Summing over the old second-coin index gives the output amplitude.",
+      "definitions": "For an output coin pair, the first component was the active coin before the swap. The second component was the old first coin and controls the angle.",
+      "dependencies": "The target uses a finite sum over the old second-coin index and modular position arithmetic to express the product of controlled flip, shift and swap.",
+      "hypotheses": "Following the controlled matrix operation, the active coin moves the walker left or right by one modulo the cycle length, and the two coins are then exchanged.",
+      "nonvacuity": "Every output vertex has the indicated predecessor for either shift. The amplitude update therefore defines a function on every eligible state space.",
+      "quantifiers": "The update applies to each output vertex and coin pair for any amplitude function on the eligible cycle.",
+      "scope_and_credit": "This update follows the shift on page four, the swap in equation five, the product in equation six and the coordinate recurrence on page six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At step zero the iterated map is the identity and the marginal is one at the origin and zero elsewhere. The time average in the target starts at step one.",
+      "clause": "position-marginal",
+      "conclusion": "The result of the sum is the real position marginal specified by equation seven and used as the summand of the time average.",
+      "definitions": "Complex.normSq is the squared modulus of the amplitude in the joint position and coin basis. Function iteration applies the fixed step the required number of times.",
+      "dependencies": "The definition uses finite summation and complex squared modulus, with the evolution given directly by iterating the step function.",
+      "hypotheses": "The amplitude is obtained by starting from the fixed origin-supported state and applying the same step throughout the evolution.",
+      "nonvacuity": "The coin index product has four elements and the amplitude is defined at every step, so the marginal is well defined throughout the range.",
+      "quantifiers": "The position probability is defined for each vertex and each natural step count by summing over the four coin outcomes.",
+      "scope_and_credit": "Krawec’s equation seven defines position measurement by summing probabilities over both coins. The same convention is used in the frozen manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The natural sequence includes a term at time horizon zero under Lean’s total division. Restricting to positive horizons leaves the limit at infinity unchanged.",
+      "clause": "uniform-cesaro-limit",
+      "conclusion": "The neighborhood filter is centered at the reciprocal of the real cast of the cycle length, exactly the uniform position probability in the manuscript.",
+      "definitions": "The sum over the range of the time horizon uses the index shifted by one, so its terms run from the first step through the time horizon inclusive.",
+      "dependencies": "The target expresses the full limiting assertion through Tendsto. The existence observation after equation eight supplies context for the value being asked for.",
+      "hypotheses": "The target inherits the fixed unit initial state, memory setting six and odd length at least two. Every positive natural time horizon is included in the limiting process.",
+      "nonvacuity": "There are arbitrarily large positive time horizons, and for each nonzero horizon the real denominator is positive.",
+      "quantifiers": "For every eligible natural length and each vertex residue, the real-valued averages converge as the natural time horizon tends to infinity.",
+      "scope_and_credit": "The paper’s theorem one identifies a second formulation by changing the parameter and fourth coin coordinate. Page fourteen supplies numerical evidence for the uniform value.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "192ee191b78705128941173fcdb4ceec0f48acd308fbc77bebdf517638d1bea1",
+  "repository": "lean4human/L4H-20261211-214418-815C-KrawecRecycledCoinUniformityOnOddCycles",
+  "reviewer_operation": "site-review-CBV-HA7scQrpi6YidD_gN0unIH0na05Ca36Ols7bUOc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Krawec’s page fourteen observation fixes the all-positive coin vector and memory parameter six and asks whether every odd cycle has the uniform limiting position law. Equations three through eight, the initial-position convention before equation twelve and the coin vector in equation twenty-two determine the entire proposition. The target preserves the positive assertion for each vertex and the same averaging indices, for unbounded cycle sizes. The numeric bound records experiments. If a singleton is counted, unitarity already gives its sole position probability. Theorem one together with the periodicity on page eleven yields the equivalent parameter-zero formulation on pages twelve and fourteen. The main conjecture on pages twelve and eighteen excludes both of these memory settings.",
+  "source_digest": "6f9d4014e9992b8f2cd2beb9203382a21a0c475a8632a695834e217e4dee6951",
+  "target_id": "proposition"
+}
