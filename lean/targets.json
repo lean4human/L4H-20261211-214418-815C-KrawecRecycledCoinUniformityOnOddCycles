@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-214418-815C-KrawecRecycledCoinUniformityOnOddCycles",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every odd integer $d\\ge 2$ and every vertex $n\\in\\mathbb{Z}/d\\mathbb{Z}$, does the walk from the fixed initial state with memory parameter $\\phi=6$ have uniform time-averaged position probabilities? With\n$$p_d(n,t)=\\sum_{c_1,c_2\\in\\{\\downarrow,\\uparrow\\}}\\left|\\langle n,c_1,c_2\\mid U_d^t\\mid\\Psi_0\\rangle\\right|^2,$$\nthe conjectured limit is\n$$\\lim_{T\\to\\infty}\\frac{1}{T}\\sum_{t=1}^{T}p_d(n,t)=\\frac{1}{d},\\qquad T\\in\\mathbb{N}_{>0}.$$\n\nKrawec reported numerical checks for all odd $d\\le 400$. His Theorem One gives the equivalent formulation with $\\phi=0$ and coin state $\\lvert\\psi_d\\rangle=\\tfrac12(1,1,1,-1)^{\\mathsf T}$ at vertex zero.",
+          "title": "Uniformity on odd cycles for Krawec’s recycled-coin quantum walk",
+          "value": "The conjecture asks whether parity alone guarantees uniform time-averaged position probabilities for this particular origin state and memory parameter, across odd cycles of arbitrarily large size."
+        },
+        "zh": {
+          "statement": "对每个奇整数 $d\\ge 2$ 及每个顶点 $n\\in\\mathbb{Z}/d\\mathbb{Z}$，在上述固定初态和记忆参数 $\\phi=6$ 下，游走的时间平均位置概率是否趋于均匀？记\n$$p_d(n,t)=\\sum_{c_1,c_2\\in\\{\\downarrow,\\uparrow\\}}\\left|\\langle n,c_1,c_2\\mid U_d^t\\mid\\Psi_0\\rangle\\right|^2,$$\n则猜想的极限为\n$$\\lim_{T\\to\\infty}\\frac{1}{T}\\sum_{t=1}^{T}p_d(n,t)=\\frac{1}{d},\\qquad T\\in\\mathbb{N}_{>0}.$$\n\nKrawec 报告检验了所有 $d\\le 400$ 的奇数环。由他的定理一，等价表述取 $\\phi=0$，并在顶点零使用硬币初态 $\\lvert\\psi_d\\rangle=\\tfrac12(1,1,1,-1)^{\\mathsf T}$。",
+          "title": "Krawec 复用硬币量子游走在奇数环上的均匀性",
+          "value": "本题研究在原点初态与记忆参数固定时，环长为奇数是否足以保证时间平均位置概率均匀，涵盖任意大的奇数环。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Walter O. Krawec"
+        ],
+        "locator": "Section Three, subsection B, page fourteen, the paragraph describing the third possible behavior of the walk in panel D of Figure One.",
+        "path": "README.md",
+        "prior_credit": "Walter O. Krawec reported the odd-cycle observation and the numerical checks. His Theorem One gives equality of the position probabilities at every time for the paired parameter and coin states.",
+        "revision": "a51cdfb437bd46111f30d7980bed03942496fe65",
+        "sha256": "6f9d4014e9992b8f2cd2beb9203382a21a0c475a8632a695834e217e4dee6951"
+      },
+      "state": "preparing",
+      "target_digest": "f32ede146112c4e751ece7d5cd82f8c1597ddf8d13b35761a8aa6b49cddcabe8"
+    }
+  }
 }
